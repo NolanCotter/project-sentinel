@@ -42,13 +42,13 @@ void start_server() {
     struct sockaddr_in addr;
     int opt = 1;
 
-    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0) {
+    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         perror("socket failed");
         exit(EXIT_FAILURE);
     }
     setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
     addr.sin_family = AF_INET;
-    addr.sin_addr.s_addr = INADDR_ANY;
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
     addr.sin_port = htons(PORT);
 
     if (bind(server_fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
@@ -67,13 +67,8 @@ void start_server() {
     }
 }
 
-void sigint_handler(int sig) {
-    printf("\nShutting down Sentinel Web UI...\n");
-    exit(0);
-}
-
 int main() {
-    signal(SIGINT, sigint_handler);
+    signal(SIGPIPE, SIG_IGN);
     start_server();
     return 0;
 }

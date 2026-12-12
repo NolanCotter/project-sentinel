@@ -11,10 +11,11 @@ COMMUNITY_LISTS=(
 
 mkdir -p "$BLOCKLIST_DIR"
 
-for url in "${COMMUNITY_LISTS[@]}"; do
-    fname=$(basename "$url")
+for i in "${!COMMUNITY_LISTS[@]}"; do
+    url="${COMMUNITY_LISTS[$i]}"
+    fname="community-$i.hosts"
     echo "Fetching $url ..."
-    curl -fsSL "$url" -o "$BLOCKLIST_DIR/$fname" || echo "Failed to fetch $url"
+    curl -fsSL "$url" -o "$BLOCKLIST_DIR/$fname.tmp" && mv "$BLOCKLIST_DIR/$fname.tmp" "$BLOCKLIST_DIR/$fname" || exit 1
 done
 
 echo "Blocklists updated in $BLOCKLIST_DIR."

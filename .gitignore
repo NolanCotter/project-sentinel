@@ -1,0 +1,4 @@
+blocklists/
+sentinel.rules
+__pycache__/
+sentinel_server
